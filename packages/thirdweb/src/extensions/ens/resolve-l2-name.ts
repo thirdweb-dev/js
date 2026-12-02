@@ -110,7 +110,7 @@ export async function resolveL2Name(options: ResolveL2NameOptions) {
       return resolvedName;
     },
     {
-      cacheKey: `ens:name:${resolverChain}:${address}`,
+      cacheKey: `ens:name:${resolverChain.id}:${resolverAddress}:${address}`,
       // 1min cache
       cacheTime: 60 * 1000,
     },
