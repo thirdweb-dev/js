@@ -7,7 +7,7 @@ export const wallet = {
   homepage: "https://cantonwallet.com",
   image_id: "ceb0f251-1271-4dd6-3dd3-8d3a44968600",
   app: {
-    browser: " https://cantonwallet.com/wc",
+    browser: " https://cantonwallet.com",
     ios: "",
     android: "",
     mac: "",
@@ -27,6 +27,6 @@ export const wallet = {
   },
   desktop: {
     native: "",
-    universal: " https://cantonwallet.com/wc",
+    universal: " https://cantonwallet.com",
   },
 } as const;

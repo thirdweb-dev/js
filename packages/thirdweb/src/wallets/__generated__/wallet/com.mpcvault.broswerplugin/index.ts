@@ -5,7 +5,7 @@ export const wallet = {
   id: "com.mpcvault.broswerplugin",
   name: "MPCVault | Team crypto wallet",
   homepage: "https://mpcvault.com",
-  image_id: "3cbf71ea-c90b-427c-6b2c-a9a7c7c0d500",
+  image_id: "5263f32c-d6b9-4420-c42a-bc5f50622e00",
   app: {
     browser: "https://console.mpcvault.com",
     ios: "https://apps.apple.com/us/app/mpcvault/id1622756458",

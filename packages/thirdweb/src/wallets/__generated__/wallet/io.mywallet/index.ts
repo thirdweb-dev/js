@@ -5,7 +5,7 @@ export const wallet = {
   id: "io.mywallet",
   name: "My Wallet",
   homepage: "https://mywallet.io/?utm_source=wc",
-  image_id: "3db0c04f-9792-4628-044e-865878119200",
+  image_id: "fa510f85-785a-4d8c-c5ba-64c087c0c300",
   app: {
     browser: "",
     ios: "https://get.mywallet.io/ios-store?utm_source=wc",

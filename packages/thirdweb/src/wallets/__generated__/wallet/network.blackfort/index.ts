@@ -5,15 +5,15 @@ export const wallet = {
   id: "network.blackfort",
   name: "BlackFort Wallet",
   homepage: "https://blackfort.network",
-  image_id: "f2cf0909-3e1e-4f67-8c3f-2b69f7a5eb00",
+  image_id: "3eace27c-680c-40cb-96a0-1d18d9072400",
   app: {
-    browser: null,
+    browser: "",
     ios: "https://apps.apple.com/pl/app/blackfort-wallet/id6447954137",
     android:
       "https://play.google.com/store/apps/details?id=exchange.blackfort.blackfortwallet&hl=en_US",
-    mac: null,
-    windows: null,
-    linux: null,
+    mac: "",
+    windows: "",
+    linux: "",
     chrome: null,
     firefox: null,
     safari: null,
@@ -23,10 +23,10 @@ export const wallet = {
   rdns: null,
   mobile: {
     native: "blackfortwc://",
-    universal: null,
+    universal: "",
   },
   desktop: {
-    native: null,
-    universal: null,
+    native: "",
+    universal: "",
   },
 } as const;

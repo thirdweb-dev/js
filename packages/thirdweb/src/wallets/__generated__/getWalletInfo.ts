@@ -340,11 +340,13 @@ export async function getWalletInfo<TImage extends boolean>(
             )
       ) as Promise<[TImage] extends [true] ? string : any>;
     }
-    case "com.kraken": {
+    case "com.kraken.wallet": {
       return (
         image
-          ? import("./wallet/com.kraken/image.js").then((img) => img.default)
-          : import("./wallet/com.kraken/index.js").then((w) => w.wallet)
+          ? import("./wallet/com.kraken.wallet/image.js").then(
+              (img) => img.default,
+            )
+          : import("./wallet/com.kraken.wallet/index.js").then((w) => w.wallet)
       ) as Promise<[TImage] extends [true] ? string : any>;
     }
     case "com.exodus": {
@@ -865,11 +867,13 @@ export async function getWalletInfo<TImage extends boolean>(
           : import("./wallet/com.tomi/index.js").then((w) => w.wallet)
       ) as Promise<[TImage] extends [true] ? string : any>;
     }
-    case "app.freighter": {
+    case "com.varialwallet": {
       return (
         image
-          ? import("./wallet/app.freighter/image.js").then((img) => img.default)
-          : import("./wallet/app.freighter/index.js").then((w) => w.wallet)
+          ? import("./wallet/com.varialwallet/image.js").then(
+              (img) => img.default,
+            )
+          : import("./wallet/com.varialwallet/index.js").then((w) => w.wallet)
       ) as Promise<[TImage] extends [true] ? string : any>;
     }
     case "com.ellipal": {
@@ -895,13 +899,15 @@ export async function getWalletInfo<TImage extends boolean>(
           : import("./wallet/cc.localtrade.lab/index.js").then((w) => w.wallet)
       ) as Promise<[TImage] extends [true] ? string : any>;
     }
-    case "org.creditcoin.app": {
+    case "org.creditcoin.mobile": {
       return (
         image
-          ? import("./wallet/org.creditcoin.app/image.js").then(
+          ? import("./wallet/org.creditcoin.mobile/image.js").then(
               (img) => img.default,
             )
-          : import("./wallet/org.creditcoin.app/index.js").then((w) => w.wallet)
+          : import("./wallet/org.creditcoin.mobile/index.js").then(
+              (w) => w.wallet,
+            )
       ) as Promise<[TImage] extends [true] ? string : any>;
     }
     case "com.rewardywallet": {
@@ -1658,15 +1664,6 @@ export async function getWalletInfo<TImage extends boolean>(
           : import("./wallet/io.trinity-tech/index.js").then((w) => w.wallet)
       ) as Promise<[TImage] extends [true] ? string : any>;
     }
-    case "money.keychain": {
-      return (
-        image
-          ? import("./wallet/money.keychain/image.js").then(
-              (img) => img.default,
-            )
-          : import("./wallet/money.keychain/index.js").then((w) => w.wallet)
-      ) as Promise<[TImage] extends [true] ? string : any>;
-    }
     case "app.omni": {
       return (
         image
@@ -2112,15 +2109,6 @@ export async function getWalletInfo<TImage extends boolean>(
           : import("./wallet/com.reown/index.js").then((w) => w.wallet)
       ) as Promise<[TImage] extends [true] ? string : any>;
     }
-    case "com.walletconnect": {
-      return (
-        image
-          ? import("./wallet/com.walletconnect/image.js").then(
-              (img) => img.default,
-            )
-          : import("./wallet/com.walletconnect/index.js").then((w) => w.wallet)
-      ) as Promise<[TImage] extends [true] ? string : any>;
-    }
     case "io.passpay": {
       return (
         image
@@ -2278,13 +2266,6 @@ export async function getWalletInfo<TImage extends boolean>(
               (img) => img.default,
             )
           : import("./wallet/com.google.play/index.js").then((w) => w.wallet)
-      ) as Promise<[TImage] extends [true] ? string : any>;
-    }
-    case "com.crossmint": {
-      return (
-        image
-          ? import("./wallet/com.crossmint/image.js").then((img) => img.default)
-          : import("./wallet/com.crossmint/index.js").then((w) => w.wallet)
       ) as Promise<[TImage] extends [true] ? string : any>;
     }
     case "app.imem": {
@@ -2573,13 +2554,6 @@ export async function getWalletInfo<TImage extends boolean>(
         image
           ? import("./wallet/io.up/image.js").then((img) => img.default)
           : import("./wallet/io.up/index.js").then((w) => w.wallet)
-      ) as Promise<[TImage] extends [true] ? string : any>;
-    }
-    case "gg.indi": {
-      return (
-        image
-          ? import("./wallet/gg.indi/image.js").then((img) => img.default)
-          : import("./wallet/gg.indi/index.js").then((w) => w.wallet)
       ) as Promise<[TImage] extends [true] ? string : any>;
     }
     case "io.compasswallet": {
@@ -4012,6 +3986,102 @@ export async function getWalletInfo<TImage extends boolean>(
           : import("./wallet/app.astracorewallet.api/index.js").then(
               (w) => w.wallet,
             )
+      ) as Promise<[TImage] extends [true] ? string : any>;
+    }
+    case "io.walletzero": {
+      return (
+        image
+          ? import("./wallet/io.walletzero/image.js").then((img) => img.default)
+          : import("./wallet/io.walletzero/index.js").then((w) => w.wallet)
+      ) as Promise<[TImage] extends [true] ? string : any>;
+    }
+    case "io.yourwallet": {
+      return (
+        image
+          ? import("./wallet/io.yourwallet/image.js").then((img) => img.default)
+          : import("./wallet/io.yourwallet/index.js").then((w) => w.wallet)
+      ) as Promise<[TImage] extends [true] ? string : any>;
+    }
+    case "com.mindgtc.wallet": {
+      return (
+        image
+          ? import("./wallet/com.mindgtc.wallet/image.js").then(
+              (img) => img.default,
+            )
+          : import("./wallet/com.mindgtc.wallet/index.js").then((w) => w.wallet)
+      ) as Promise<[TImage] extends [true] ? string : any>;
+    }
+    case "com.ambire.wallet": {
+      return (
+        image
+          ? import("./wallet/com.ambire.wallet/image.js").then(
+              (img) => img.default,
+            )
+          : import("./wallet/com.ambire.wallet/index.js").then((w) => w.wallet)
+      ) as Promise<[TImage] extends [true] ? string : any>;
+    }
+    case "io.wats.wallet": {
+      return (
+        image
+          ? import("./wallet/io.wats.wallet/image.js").then(
+              (img) => img.default,
+            )
+          : import("./wallet/io.wats.wallet/index.js").then((w) => w.wallet)
+      ) as Promise<[TImage] extends [true] ? string : any>;
+    }
+    case "app.denebnav": {
+      return (
+        image
+          ? import("./wallet/app.denebnav/image.js").then((img) => img.default)
+          : import("./wallet/app.denebnav/index.js").then((w) => w.wallet)
+      ) as Promise<[TImage] extends [true] ? string : any>;
+    }
+    case "org.oathwallet": {
+      return (
+        image
+          ? import("./wallet/org.oathwallet/image.js").then(
+              (img) => img.default,
+            )
+          : import("./wallet/org.oathwallet/index.js").then((w) => w.wallet)
+      ) as Promise<[TImage] extends [true] ? string : any>;
+    }
+    case "io.ownbit": {
+      return (
+        image
+          ? import("./wallet/io.ownbit/image.js").then((img) => img.default)
+          : import("./wallet/io.ownbit/index.js").then((w) => w.wallet)
+      ) as Promise<[TImage] extends [true] ? string : any>;
+    }
+    case "com.bmov": {
+      return (
+        image
+          ? import("./wallet/com.bmov/image.js").then((img) => img.default)
+          : import("./wallet/com.bmov/index.js").then((w) => w.wallet)
+      ) as Promise<[TImage] extends [true] ? string : any>;
+    }
+    case "com.usetokenpay": {
+      return (
+        image
+          ? import("./wallet/com.usetokenpay/image.js").then(
+              (img) => img.default,
+            )
+          : import("./wallet/com.usetokenpay/index.js").then((w) => w.wallet)
+      ) as Promise<[TImage] extends [true] ? string : any>;
+    }
+    case "com.boredefi": {
+      return (
+        image
+          ? import("./wallet/com.boredefi/image.js").then((img) => img.default)
+          : import("./wallet/com.boredefi/index.js").then((w) => w.wallet)
+      ) as Promise<[TImage] extends [true] ? string : any>;
+    }
+    case "com.templewallet": {
+      return (
+        image
+          ? import("./wallet/com.templewallet/image.js").then(
+              (img) => img.default,
+            )
+          : import("./wallet/com.templewallet/index.js").then((w) => w.wallet)
       ) as Promise<[TImage] extends [true] ? string : any>;
     }
     case "com.moneda": {

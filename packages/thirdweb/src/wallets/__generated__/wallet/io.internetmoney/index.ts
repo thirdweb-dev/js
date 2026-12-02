@@ -5,17 +5,16 @@ export const wallet = {
   id: "io.internetmoney",
   name: "Internet Money",
   homepage: "https://internetmoney.io",
-  image_id: "204b2240-5ce4-4996-6ec4-f06a22726900",
+  image_id: "86f1c36d-efc5-4047-36c5-8851f9f37c00",
   app: {
-    browser: null,
+    browser: "",
     ios: "https://apps.apple.com/us/app/id1641771042",
     android:
       "https://play.google.com/store/apps/details?id=com.internetmoneywallet.app",
-    mac: null,
-    windows: null,
-    linux: null,
-    chrome:
-      "https://chrome.google.com/webstore/detail/ckklhkaabbmdjkahiaaplikpdddkenic",
+    mac: "",
+    windows: "",
+    linux: "",
+    chrome: null,
     firefox: null,
     safari: null,
     edge: null,
@@ -27,7 +26,7 @@ export const wallet = {
     universal: "https://internetmoney.io",
   },
   desktop: {
-    native: null,
+    native: "",
     universal: "https://internetmoney.io",
   },
 } as const;
