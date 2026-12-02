@@ -8,13 +8,13 @@ export const wallet = {
   image_id: "047f1e60-9c14-4601-f357-3e2804769600",
   app: {
     browser: "",
-    ios: "https://apps.apple.com/in/app/qie-wallet/id6445826746",
+    ios: "https://apps.apple.com/app/qie-wallet/id6445826746",
     android: "https://play.google.com/store/apps/details?id=com.qiewallet",
     mac: "",
     windows: "",
     linux: "",
     chrome:
-      "https://chromewebstore.google.com/detail/qie-wallet-and-web3-domai/oljchdcgmibnjbbopolafbjncfhdacjb?authuser=1&hl=en",
+      "https://chromewebstore.google.com/detail/qie-wallet-and-web3-domai/oljchdcgmibnjbbopolafbjncfhdacjb",
     firefox: "",
     safari: "",
     edge: "",

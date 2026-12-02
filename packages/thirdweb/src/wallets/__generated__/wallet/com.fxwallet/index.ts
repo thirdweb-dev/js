@@ -7,12 +7,12 @@ export const wallet = {
   homepage: "https://www.fxwallet.com",
   image_id: "46a80541-e639-483d-e230-731fcbf13000",
   app: {
-    browser: null,
+    browser: "",
     ios: "https://apps.apple.com/us/app/fxwallet/id1560943983",
     android: "https://play.google.com/store/apps/details?id=com.fxfi.fxwallet",
-    mac: null,
-    windows: null,
-    linux: null,
+    mac: "",
+    windows: "",
+    linux: "",
     chrome: null,
     firefox: null,
     safari: null,
@@ -21,11 +21,11 @@ export const wallet = {
   },
   rdns: null,
   mobile: {
-    native: "fxwallet://",
-    universal: null,
+    native: "thebestfxwallet://",
+    universal: "https://app.fxwallet.com/",
   },
   desktop: {
-    native: null,
-    universal: null,
+    native: "",
+    universal: "",
   },
 } as const;

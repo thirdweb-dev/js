@@ -5,7 +5,7 @@ export const wallet = {
   id: "utila.io",
   name: "Utila",
   homepage: "https://utila.io/",
-  image_id: "0838406b-941b-4bbc-1604-aa44d76df200",
+  image_id: "6d2367bb-bb1c-4a78-d9e5-f65b9ec65f00",
   app: {
     browser: "https://utila.io/",
     ios: "",

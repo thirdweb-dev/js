@@ -180,7 +180,7 @@ const ALL_MINIMAL_WALLET_INFOS = [
     hasMobileSupport: true,
   },
   {
-    id: "com.kraken",
+    id: "com.kraken.wallet",
     name: "Kraken Wallet ",
     hasMobileSupport: true,
   },
@@ -505,8 +505,8 @@ const ALL_MINIMAL_WALLET_INFOS = [
     hasMobileSupport: true,
   },
   {
-    id: "app.freighter",
-    name: "Freighter",
+    id: "com.varialwallet",
+    name: "Varial",
     hasMobileSupport: true,
   },
   {
@@ -525,8 +525,8 @@ const ALL_MINIMAL_WALLET_INFOS = [
     hasMobileSupport: true,
   },
   {
-    id: "org.creditcoin.app",
-    name: "Credit Wallet",
+    id: "org.creditcoin.mobile",
+    name: "PenguinWallet",
     hasMobileSupport: true,
   },
   {
@@ -1020,11 +1020,6 @@ const ALL_MINIMAL_WALLET_INFOS = [
     hasMobileSupport: true,
   },
   {
-    id: "money.keychain",
-    name: "Keychain",
-    hasMobileSupport: true,
-  },
-  {
     id: "app.omni",
     name: "Omni",
     hasMobileSupport: true,
@@ -1310,11 +1305,6 @@ const ALL_MINIMAL_WALLET_INFOS = [
     hasMobileSupport: true,
   },
   {
-    id: "com.walletconnect",
-    name: "Swift Sample Wallet",
-    hasMobileSupport: true,
-  },
-  {
     id: "io.passpay",
     name: "PassPay Wallet",
     hasMobileSupport: true,
@@ -1417,11 +1407,6 @@ const ALL_MINIMAL_WALLET_INFOS = [
   {
     id: "com.google.play",
     name: "Cryptic",
-    hasMobileSupport: true,
-  },
-  {
-    id: "com.crossmint",
-    name: "Crossmint",
     hasMobileSupport: true,
   },
   {
@@ -1602,11 +1587,6 @@ const ALL_MINIMAL_WALLET_INFOS = [
   {
     id: "io.up",
     name: "UP.io",
-    hasMobileSupport: true,
-  },
-  {
-    id: "gg.indi",
-    name: "IndiGG",
     hasMobileSupport: true,
   },
   {
@@ -2507,6 +2487,66 @@ const ALL_MINIMAL_WALLET_INFOS = [
   {
     id: "app.astracorewallet.api",
     name: "AstraCore Wallet",
+    hasMobileSupport: true,
+  },
+  {
+    id: "io.walletzero",
+    name: "WalletZero",
+    hasMobileSupport: true,
+  },
+  {
+    id: "io.yourwallet",
+    name: "Your Wallet",
+    hasMobileSupport: true,
+  },
+  {
+    id: "com.mindgtc.wallet",
+    name: "MindGTC",
+    hasMobileSupport: true,
+  },
+  {
+    id: "com.ambire.wallet",
+    name: "Ambire",
+    hasMobileSupport: true,
+  },
+  {
+    id: "io.wats.wallet",
+    name: "WATS Wallet",
+    hasMobileSupport: true,
+  },
+  {
+    id: "app.denebnav",
+    name: "Deneb",
+    hasMobileSupport: true,
+  },
+  {
+    id: "org.oathwallet",
+    name: "Oath Wallet",
+    hasMobileSupport: true,
+  },
+  {
+    id: "io.ownbit",
+    name: "Ownbit",
+    hasMobileSupport: true,
+  },
+  {
+    id: "com.bmov",
+    name: "BMOV",
+    hasMobileSupport: true,
+  },
+  {
+    id: "com.usetokenpay",
+    name: "WorldWallet",
+    hasMobileSupport: true,
+  },
+  {
+    id: "com.boredefi",
+    name: "BoreDefi Wallet",
+    hasMobileSupport: true,
+  },
+  {
+    id: "com.templewallet",
+    name: "Temple Wallet Mobile",
     hasMobileSupport: true,
   },
   {

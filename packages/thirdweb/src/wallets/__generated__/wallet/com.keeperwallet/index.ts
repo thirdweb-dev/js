@@ -7,13 +7,13 @@ export const wallet = {
   homepage: "https://keeperwallet.com/",
   image_id: "58781727-56b4-4abb-1cd9-2fef6d9e3a00",
   app: {
-    browser: "",
+    browser: "https://web.keeperwallet.com",
     ios: "https://apps.apple.com/us/app/tonkeeper-crypto-ton-wallet/id1587742107",
     android:
       "https://play.google.com/store/apps/details?id=com.ton_keeper&hl=en",
-    mac: "",
-    windows: "",
-    linux: "",
+    mac: "https://keeperwallet.com/download",
+    windows: "https://keeperwallet.com/download",
+    linux: "https://keeperwallet.com/download",
     chrome: null,
     firefox: null,
     safari: null,
@@ -26,7 +26,7 @@ export const wallet = {
     universal: "https://app.tonkeeper.com",
   },
   desktop: {
-    native: "",
-    universal: "",
+    native: "tonkeeper://",
+    universal: "https://web.keeperwallet.com",
   },
 } as const;

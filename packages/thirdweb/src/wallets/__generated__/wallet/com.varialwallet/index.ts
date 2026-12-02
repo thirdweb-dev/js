@@ -2,10 +2,10 @@
 // Do not modify this file manually.
 
 export const wallet = {
-  id: "app.freighter",
-  name: "Freighter",
-  homepage: "https://www.freighter.app/",
-  image_id: "114aa875-487a-4d86-5c87-6f22f4559100",
+  id: "com.varialwallet",
+  name: "Varial",
+  homepage: "https://varialwallet.com",
+  image_id: "bb132631-fa4a-41b4-c66d-8a378e99f600",
   app: {
     browser: "",
     ios: "https://apps.apple.com/us/app/freighter/id6743947720",
@@ -14,13 +14,13 @@ export const wallet = {
     mac: "",
     windows: "",
     linux: "",
-    chrome: "",
-    firefox: "",
-    safari: "",
-    edge: "",
-    opera: "",
+    chrome: null,
+    firefox: null,
+    safari: null,
+    edge: null,
+    opera: null,
   },
-  rdns: "",
+  rdns: null,
   mobile: {
     native: "freighterwallet://wc-redirect",
     universal: "",

@@ -5,7 +5,7 @@ export const wallet = {
   id: "org.bron",
   name: "Bron",
   homepage: "https://bron.org",
-  image_id: "b848f936-918c-4e1a-0a01-aaf9dd011600",
+  image_id: "c28a6ffc-f468-4de2-6f14-a36b3bda9f00",
   app: {
     browser: "",
     ios: "https://apps.apple.com/us/app/bron-wallet/id6757437880",

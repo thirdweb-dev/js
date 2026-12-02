@@ -22,7 +22,7 @@ export const wallet = {
   },
   rdns: null,
   mobile: {
-    native: "gem://",
+    native: "",
     universal: "https://gemwallet.com",
   },
   desktop: {

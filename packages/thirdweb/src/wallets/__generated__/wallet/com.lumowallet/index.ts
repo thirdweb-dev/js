@@ -22,8 +22,8 @@ export const wallet = {
   },
   rdns: null,
   mobile: {
-    native: "",
-    universal: "https://lumowallet.com/download",
+    native: "lumowallet://",
+    universal: "https://lumowallet.com/wc",
   },
   desktop: {
     native: "",

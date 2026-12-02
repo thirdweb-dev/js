@@ -2,31 +2,32 @@
 // Do not modify this file manually.
 
 export const wallet = {
-  id: "com.kraken",
+  id: "com.kraken.wallet",
   name: "Kraken Wallet ",
   homepage: "https://www.kraken.com/wallet",
-  image_id: "8909e826-63e4-42b3-60b2-8a6a54060900",
+  image_id: "8eb0c803-fd4f-4b7f-88ac-d26f315fd300",
   app: {
-    browser: null,
+    browser: "",
     ios: "https://apps.apple.com/us/app/kraken-wallet/id1626327149",
     android:
       "https://play.google.com/store/apps/details?id=com.kraken.superwallet",
-    mac: null,
-    windows: null,
-    linux: null,
-    chrome: null,
+    mac: "",
+    windows: "",
+    linux: "",
+    chrome:
+      "https://chromewebstore.google.com/detail/kraken-wallet/cniicdjonnjobfjbagikijjmgeflibcn?hl=en&authuser=0",
     firefox: null,
     safari: null,
     edge: null,
     opera: null,
   },
-  rdns: null,
+  rdns: "com.kraken.wallet",
   mobile: {
     native: "krakenwallet://",
-    universal: null,
+    universal: "",
   },
   desktop: {
-    native: null,
-    universal: null,
+    native: "",
+    universal: "",
   },
 } as const;

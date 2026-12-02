@@ -2,10 +2,10 @@
 // Do not modify this file manually.
 
 export const wallet = {
-  id: "org.creditcoin.app",
-  name: "Credit Wallet",
+  id: "org.creditcoin.mobile",
+  name: "PenguinWallet",
   homepage: "https://app.creditcoin.org",
-  image_id: "cf606650-415f-4e7f-a45d-fd6b16769400",
+  image_id: "7c5d9894-fb91-47f7-64b5-4f6c91786200",
   app: {
     browser: "",
     ios: "https://apps.apple.com/us/app/apple-store/id6478491272",
@@ -14,13 +14,13 @@ export const wallet = {
     mac: "",
     windows: "",
     linux: "",
-    chrome: "",
-    firefox: "",
-    safari: "",
-    edge: "",
-    opera: "",
+    chrome: null,
+    firefox: null,
+    safari: null,
+    edge: null,
+    opera: null,
   },
-  rdns: "",
+  rdns: "org.creditcoin.mobile",
   mobile: {
     native: "creditwallet://",
     universal: "",

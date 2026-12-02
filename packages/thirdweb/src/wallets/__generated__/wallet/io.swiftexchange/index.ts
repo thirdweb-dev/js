@@ -22,8 +22,8 @@ export const wallet = {
   },
   rdns: null,
   mobile: {
-    native: "swiftEx://app.swiftexchange.io",
-    universal: "https://app.swiftexchange.io/",
+    native: "swiftEx://",
+    universal: "https://swiftexchange.io",
   },
   desktop: {
     native: "",
