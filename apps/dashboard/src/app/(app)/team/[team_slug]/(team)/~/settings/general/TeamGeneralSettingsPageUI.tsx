@@ -127,6 +127,21 @@ const teamSlugFormSchema = z.object({
   slug: teamSlugSchema,
 });
 
+/** API errors are `{ error: { message, statusCode } }`. Only 4xx messages are written for users. */
+function getSlugErrorMessage(apiError: Error) {
+  try {
+    const { error } = JSON.parse(apiError.message) as {
+      error?: { message?: string; statusCode?: number };
+    };
+    if (error?.message && error.statusCode && error.statusCode < 500) {
+      return error.message;
+    }
+  } catch {
+    // not JSON, fall through
+  }
+  return "Failed to update team URL";
+}
+
 function TeamSlugFormControl(props: {
   team: Team;
   updateTeamField: (team: Partial<Team>) => Promise<void>;
@@ -144,7 +159,7 @@ function TeamSlugFormControl(props: {
       onSubmit={form.handleSubmit((values) => {
         const promise = updateTeamMutation.mutateAsync(values.slug);
         toast.promise(promise, {
-          error: "Failed to update team URL",
+          error: getSlugErrorMessage,
           success: "Team URL updated successfully",
         });
       })}
