@@ -131,9 +131,13 @@ const teamSlugFormSchema = z.object({
 function getSlugErrorMessage(apiError: Error) {
   try {
     const { error } = JSON.parse(apiError.message) as {
-      error?: { message?: string; statusCode?: number };
+      error?: { message?: unknown; statusCode?: number };
     };
-    if (error?.message && error.statusCode && error.statusCode < 500) {
+    if (
+      typeof error?.message === "string" &&
+      error.statusCode &&
+      error.statusCode < 500
+    ) {
       return error.message;
     }
   } catch {

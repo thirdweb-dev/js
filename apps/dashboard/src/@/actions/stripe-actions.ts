@@ -162,11 +162,14 @@ export async function fetchClientSecret(teamSlug: string) {
   // Do this before looking for a plan, so that a checkout which completes in the meantime is found
   await expireOpenCheckouts(customerId);
 
-  if (
-    team.billingPlan !== "free" ||
-    team.billingStatus === "invalidPayment" ||
-    (await hasPlanSubscription(customerId))
-  ) {
+  if (team.billingStatus === "invalidPayment") {
+    redirect(
+      `/team/${team.slug}/~/billing/invoices?status=open`,
+      RedirectType.replace,
+    );
+  }
+
+  if (team.billingPlan !== "free" || (await hasPlanSubscription(customerId))) {
     redirect(
       `/get-started/team/${team.slug}/add-members`,
       RedirectType.replace,
