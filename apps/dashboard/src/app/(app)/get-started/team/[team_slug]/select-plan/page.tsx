@@ -57,6 +57,15 @@ export default async function Page(props: {
     }
   }
 
+  // This step is only for teams without a plan
+  if (team.billingStatus === "invalidPayment") {
+    redirect(`/team/${team.slug}/~/billing/invoices?status=open`);
+  }
+
+  if (team.billingPlan !== "free") {
+    redirect(`/get-started/team/${team.slug}/add-members`);
+  }
+
   return (
     <TeamOnboardingLayout currentStep={2}>
       <div className="rounded-lg border bg-card overflow-hidden py-4 md:py-8">
@@ -66,7 +75,10 @@ export default async function Page(props: {
             <AlertDescription>{error}</AlertDescription>
           </Alert>
         )}
-        <GrowthPlanCheckout team={team} fetchClientSecret={fetchClientSecret} />
+        <GrowthPlanCheckout
+          teamSlug={team.slug}
+          fetchClientSecret={fetchClientSecret}
+        />
       </div>
     </TeamOnboardingLayout>
   );
