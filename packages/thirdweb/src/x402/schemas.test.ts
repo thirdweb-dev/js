@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
   normalizePaymentRequirements,
+  parsePaymentRequired,
   parsePaymentRequirementsForDisplay,
 } from "./schemas.js";
 
@@ -119,5 +120,49 @@ describe("parsePaymentRequirementsForDisplay", () => {
         accepts: [canonicalV2Requirement],
       }),
     ).toEqual([]);
+  });
+});
+
+describe("parsePaymentRequired", () => {
+  it("skips entries with an unsupported scheme", () => {
+    const parsed = parsePaymentRequired(
+      {
+        x402Version: 2,
+        accepts: [
+          { ...canonicalV2Requirement, scheme: "batch-settlement" },
+          canonicalV2Requirement,
+        ],
+      },
+      REQUEST_URL,
+    );
+    expect(parsed.accepts).toHaveLength(1);
+    expect(parsed.accepts[0]?.requirements.scheme).toBe("exact");
+  });
+
+  it("throws when no entry is usable", () => {
+    expect(() =>
+      parsePaymentRequired(
+        {
+          x402Version: 2,
+          accepts: [{ ...canonicalV2Requirement, scheme: "batch-settlement" }],
+        },
+        REQUEST_URL,
+      ),
+    ).toThrow("supported scheme");
+  });
+
+  it("still throws on a malformed entry with a supported scheme", () => {
+    expect(() =>
+      parsePaymentRequired(
+        {
+          x402Version: 2,
+          accepts: [
+            canonicalV2Requirement,
+            { ...canonicalV2Requirement, amount: "1", maxAmountRequired: "2" },
+          ],
+        },
+        REQUEST_URL,
+      ),
+    ).toThrow("do not match");
   });
 });

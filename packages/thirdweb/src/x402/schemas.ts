@@ -161,12 +161,13 @@ export function normalizePaymentRequirements(
 
 /**
  * Parses a decoded 402 payment required object (PAYMENT-REQUIRED header or JSON body).
- * Every entry of `accepts` is normalised with {@link normalizePaymentRequirements}.
+ * Entries with an unsupported scheme are skipped; every other entry of `accepts`
+ * is normalised with {@link normalizePaymentRequirements}.
  *
  * @param paymentRequired - The decoded payment required object
  * @param requestUrl - The URL of the request, used when the response carries no resource URL
  * @returns The x402 version, error, top-level resource, resolved resource URL and normalised requirements
- * @throws If the object has no accepts array or any requirement is invalid
+ * @throws If the object has no accepts array, no entry has a supported scheme, or any supported requirement is invalid
  * @internal
  */
 export function parsePaymentRequired(
@@ -189,15 +190,28 @@ export function parsePaymentRequired(
   const resource = getPaymentRequiredResource(data);
   const resourceUrl =
     typeof resource?.url === "string" ? resource.url : requestUrl;
+  // Skip alternatives offered with a scheme this client cannot pay
+  // (e.g. `batch-settlement`); malformed supported entries still throw.
+  const supported = data.accepts.filter(
+    (requirement) =>
+      !isRecord(requirement) ||
+      PaymentSchemeSchema.safeParse(requirement.scheme).success,
+  );
+  if (supported.length === 0 && data.accepts.length > 0) {
+    throw new Error(
+      `402 response has no payment requirements with a supported scheme. ${error ?? ""}`,
+    );
+  }
+  const accepts = supported.map((requirement) =>
+    normalizePaymentRequirements(requirement, { resourceUrl }),
+  );
   return {
     x402Version:
       typeof data.x402Version === "number" ? data.x402Version : undefined,
     error,
     resource,
     resourceUrl,
-    accepts: data.accepts.map((requirement) =>
-      normalizePaymentRequirements(requirement, { resourceUrl }),
-    ),
+    accepts,
   };
 }
 
