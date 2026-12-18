@@ -22,13 +22,22 @@ export function shortenLargeNumber(value: number) {
   if (value < 10_000) {
     return value.toLocaleString("en-US");
   }
-  if (value < 1_000_000) {
+  if (value < 1_000_000 && !roundsUpToNextUnit(value, 1_000)) {
     return formatLargeNumber(value, 1_000, "k");
   }
-  if (value < 1_000_000_000) {
+  if (value < 1_000_000_000 && !roundsUpToNextUnit(value, 1_000_000)) {
     return formatLargeNumber(value, 1_000_000, "M");
   }
   return formatLargeNumber(value, 1_000_000_000, "B");
+}
+
+/**
+ * Whether rounding to one decimal place pushes the value up to 1000 of the
+ * current unit (e.g. 999_950 -> "1000.0k"), in which case the next unit
+ * should be used instead (e.g. "1M").
+ */
+function roundsUpToNextUnit(value: number, divisor: number): boolean {
+  return Number((value / divisor).toFixed(1)) >= 1000;
 }
 
 /**
