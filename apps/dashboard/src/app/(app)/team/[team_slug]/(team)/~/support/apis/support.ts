@@ -3,14 +3,10 @@ import { getAuthToken, getAuthTokenWalletAddress } from "@/api/auth-token";
 import { NEXT_PUBLIC_THIRDWEB_API_HOST } from "@/constants/public-envs";
 import type { SupportTicket } from "../types/tickets";
 
-const ESCALATION_FEEDBACK_RATING = 9999;
-
 export async function createSupportTicket(params: {
   message: string;
   teamSlug: string;
-  teamId: string;
   title: string;
-  conversationId?: string;
 }): Promise<{ data: SupportTicket } | { error: string }> {
   const token = await getAuthToken();
   if (!token) {
@@ -55,36 +51,6 @@ export async function createSupportTicket(params: {
     }
 
     const createdConversation: SupportTicket = await response.json();
-
-    // Escalate to SIWA feedback endpoint if conversationId is provided
-    if (params.conversationId) {
-      try {
-        const siwaUrl = process.env.NEXT_PUBLIC_SIWA_URL;
-        if (siwaUrl) {
-          const res = await fetch(`${siwaUrl}/v1/chat/feedback`, {
-            method: "POST",
-            headers: {
-              "Content-Type": "application/json",
-              Authorization: `Bearer ${token}`,
-              ...(params.teamId ? { "x-team-id": params.teamId } : {}),
-            },
-            body: JSON.stringify({
-              conversationId: params.conversationId,
-              feedbackRating: ESCALATION_FEEDBACK_RATING,
-            }),
-          });
-
-          if (!res.ok) {
-            // Log error but don't fail the ticket creation
-            const errorMessage = await res.text();
-            console.error("Failed to escalate to SIWA feedback:", errorMessage);
-          }
-        }
-      } catch (error) {
-        // Log error but don't fail the ticket creation
-        console.error("Failed to escalate to SIWA feedback:", error);
-      }
-    }
 
     return { data: createdConversation };
   } catch (error) {

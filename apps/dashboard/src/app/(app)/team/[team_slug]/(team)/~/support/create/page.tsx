@@ -23,5 +23,5 @@ export default async function CreatePage(props: {
     redirect(`/team/${params.team_slug}/~/support`);
   }
 
-  return <CreateSupportCase authToken={token} team={team} />;
+  return <CreateSupportCase team={team} />;
 }
