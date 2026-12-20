@@ -1,6 +1,4 @@
-import { LockIcon } from "lucide-react";
 import dynamic from "next/dynamic";
-import Link from "next/link";
 import { useRef, useState } from "react";
 import { toast } from "sonner";
 import { revalidatePathAction } from "@/actions/revalidate";
@@ -88,21 +86,11 @@ function ProductAreaSelection(props: {
 
 interface SupportTicketFormProps {
   team: Team;
-  productLabel: string;
-  setProductLabel: (val: string) => void;
-  onSuccess?: () => void;
-  conversationId?: string;
-  closeForm: () => void;
+  onSuccess: () => void;
 }
 
-export function SupportTicketForm({
-  team,
-  productLabel,
-  setProductLabel,
-  onSuccess,
-  conversationId,
-  closeForm,
-}: SupportTicketFormProps) {
+export function SupportTicketForm({ team, onSuccess }: SupportTicketFormProps) {
+  const [productLabel, setProductLabel] = useState("");
   const [isSubmittingForm, setIsSubmittingForm] = useState(false);
   const formRef = useRef<HTMLFormElement>(null);
 
@@ -148,16 +136,10 @@ export function SupportTicketForm({
 
       formattedMessage += `\nMessage:\n${String(description ?? "-")}`;
 
-      if (conversationId) {
-        formattedMessage += `\n\n---\nAI Conversation ID: ${conversationId}`;
-      }
-
       const result = await createSupportTicket({
         message: formattedMessage,
         teamSlug: team.slug,
-        teamId: team.id,
         title: `${productLabel} Issue - ${team.billingEmail} (${team.billingPlan})`,
-        conversationId: conversationId,
       });
 
       if ("error" in result) {
@@ -167,10 +149,8 @@ export function SupportTicketForm({
       // Revalidate the support page to show the newly created case
       await revalidatePathAction(`/team/${team.slug}/support`, "page");
 
-      if (onSuccess) onSuccess();
-      if (formRef.current) formRef.current.reset();
-      setProductLabel("");
       toast.success("Support ticket created successfully!");
+      onSuccess();
     } catch (error) {
       console.error("Error creating support ticket:", error);
       toast.error("Failed to create support ticket. Please try again.");
@@ -179,40 +159,9 @@ export function SupportTicketForm({
     }
   };
 
-  if (team.billingPlan === "free") {
-    return (
-      <div className="relative">
-        <div className="px-4 lg:px-6 py-16 z-10 relative">
-          <div className="flex justify-center">
-            <div className="mb-4 border rounded-full p-3 bg-background">
-              <LockIcon className="size-5 text-foreground" />
-            </div>
-          </div>
-          <p className="text-sm text-foreground text-center mb-4">
-            You are currently on the free plan. <br /> Please upgrade to a paid
-            plan to create a support case.
-          </p>
-
-          <div className="flex justify-center">
-            <Button asChild size="sm">
-              <Link
-                href={`/team/${team.slug}/~/billing?showPlans=true`}
-                onClick={() => {
-                  closeForm();
-                }}
-              >
-                Upgrade Plan
-              </Link>
-            </Button>
-          </div>
-        </div>
-      </div>
-    );
-  }
-
   return (
     <form onSubmit={handleFormSubmit} ref={formRef}>
-      <div className="p-4 lg:p-6 max-h-[60vh] overflow-y-auto">
+      <div className="p-4 lg:p-6">
         <ProductAreaSelection
           productLabel={productLabel}
           setProductLabel={setProductLabel}
