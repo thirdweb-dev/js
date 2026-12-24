@@ -1,5 +1,13 @@
 # wagmi-inapp
 
+## 0.0.68
+
+### Patch Changes
+
+- Updated dependencies [[`0bbee7b`](https://github.com/thirdweb-dev/js/commit/0bbee7b27e5d651a821755866b5bf1efd7e0b7c4)]:
+  - thirdweb@5.122.2
+  - @thirdweb-dev/wagmi-adapter@0.2.223
+
 ## 0.0.67
 
 ### Patch Changes

@@ -1,5 +1,11 @@
 # thirdweb
 
+## 5.122.2
+
+### Patch Changes
+
+- [#9091](https://github.com/thirdweb-dev/js/pull/9091) [`0bbee7b`](https://github.com/thirdweb-dev/js/commit/0bbee7b27e5d651a821755866b5bf1efd7e0b7c4) Thanks [@creativityventures](https://github.com/creativityventures)! - x402: `wrapFetchWithPayment` skips `accepts` entries with an unsupported scheme instead of rejecting the whole 402 response
+
 ## 5.122.1
 
 ### Patch Changes
