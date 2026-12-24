@@ -1,8 +1,11 @@
 import type { Meta, StoryObj } from "@storybook/nextjs";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { Controller, useForm } from "react-hook-form";
 import { toArrFromList } from "@/utils/string";
-import { AllowedDomainsSetting } from "./AllowedDomainsSetting";
+import {
+  AllowedDomainsSetting,
+  type AllowedDomainsSettingRef,
+} from "./AllowedDomainsSetting";
 
 const meta = {
   component: Story,
@@ -37,6 +40,11 @@ function Story(props: { domains: string }) {
     toArrFromList(props.domains),
   );
   const form = useForm({ defaultValues: { domains: props.domains } });
+  const ref = useRef<AllowedDomainsSettingRef>(null);
+
+  const submitForm = form.handleSubmit((values) =>
+    setSavedDomains(toArrFromList(values.domains)),
+  );
 
   return (
     <div className="mx-auto w-full max-w-[1100px] px-4 py-6">
@@ -46,11 +54,14 @@ function Story(props: { domains: string }) {
         render={({ field }) => (
           <AllowedDomainsSetting
             errorText={undefined}
-            handleSubmit={form.handleSubmit((values) =>
-              setSavedDomains(toArrFromList(values.domains)),
-            )}
+            handleSubmit={() => {
+              if (ref.current?.applyPendingInput()) {
+                submitForm();
+              }
+            }}
             isUpdatingProject={false}
             onChange={field.onChange}
+            ref={ref}
             savedDomains={savedDomains}
             value={field.value}
           />

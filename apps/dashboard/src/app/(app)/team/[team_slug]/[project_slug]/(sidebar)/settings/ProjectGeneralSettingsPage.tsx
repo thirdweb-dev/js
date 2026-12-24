@@ -15,7 +15,7 @@ import {
   WrenchIcon,
 } from "lucide-react";
 import Link from "next/link";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import {
   type FieldArrayWithId,
   type UseFormReturn,
@@ -78,7 +78,10 @@ import { RE_BUNDLE_ID } from "@/utils/regex";
 import { resolveSchemeWithErrorHandler } from "@/utils/resolveSchemeWithErrorHandler";
 import { joinWithComma, toArrFromList } from "@/utils/string";
 import { validStrList } from "@/utils/validations";
-import { AllowedDomainsSetting } from "./AllowedDomainsSetting";
+import {
+  AllowedDomainsSetting,
+  type AllowedDomainsSettingRef,
+} from "./AllowedDomainsSetting";
 
 // TODO: instead of single submit handler, move the submit to each section
 
@@ -258,7 +261,9 @@ export function ProjectGeneralSettingsPageUI(props: {
     resolver: zodResolver(projectSettingsFormSchema),
   });
 
-  const handleSubmit = form.handleSubmit((values) => {
+  const allowedDomainsRef = useRef<AllowedDomainsSettingRef>(null);
+
+  const submitForm = form.handleSubmit((values) => {
     const services: ProjectService[] = [];
 
     for (const serviceMeta of values.servicesMeta) {
@@ -325,6 +330,13 @@ export function ProjectGeneralSettingsPageUI(props: {
     });
   });
 
+  // every section saves the whole form
+  function handleSubmit() {
+    if (allowedDomainsRef.current?.applyPendingInput() !== false) {
+      submitForm();
+    }
+  }
+
   return (
     <Form {...form}>
       <form
@@ -360,6 +372,7 @@ export function ProjectGeneralSettingsPageUI(props: {
                 handleSubmit={handleSubmit}
                 isUpdatingProject={updateProject.isPending}
                 onChange={field.onChange}
+                ref={allowedDomainsRef}
                 savedDomains={project.domains}
                 value={field.value}
               />

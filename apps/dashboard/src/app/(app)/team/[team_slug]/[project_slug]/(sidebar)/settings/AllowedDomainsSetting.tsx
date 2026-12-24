@@ -1,7 +1,7 @@
 "use client";
 
 import { CheckIcon, PencilIcon, Trash2Icon, XIcon } from "lucide-react";
-import { useRef, useState } from "react";
+import { useImperativeHandle, useRef, useState } from "react";
 import { SettingsCard } from "@/components/blocks/SettingsCard";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
@@ -19,6 +19,11 @@ import {
 } from "@/components/ui/table";
 import { projectDomainsSchema } from "@/schema/validations";
 import { joinWithComma, toArrFromList } from "@/utils/string";
+
+export type AllowedDomainsSettingRef = {
+  /** Applies what is typed in the inputs. Returns false if it is not valid. */
+  applyPendingInput: () => boolean;
+};
 
 type EditingRow = { index: number; value: string; error?: string };
 
@@ -81,6 +86,7 @@ function parseEditedDomain(
 }
 
 export function AllowedDomainsSetting(props: {
+  ref: React.Ref<AllowedDomainsSettingRef>;
   value: string;
   onChange: (value: string) => void;
   savedDomains: string[];
@@ -95,6 +101,7 @@ export function AllowedDomainsSetting(props: {
     joinWithComma(toUniqueDomains(joinWithComma(props.savedDomains)));
 
   const newDomainInputRef = useRef<HTMLInputElement>(null);
+  const editInputRef = useRef<HTMLInputElement>(null);
   const [newDomain, setNewDomain] = useState("");
   const [newDomainError, setNewDomainError] = useState<string>();
   const [editing, setEditing] = useState<EditingRow>();
@@ -155,15 +162,15 @@ export function AllowedDomainsSetting(props: {
     }
   }
 
-  // include anything still sitting in the inputs, so that it's not lost on save
-  function handleSave() {
+  function applyPendingInput() {
     let updatedDomains = domains;
 
     if (!allowAll && editing) {
       const result = parseEditedDomain(editing, updatedDomains);
       if ("error" in result) {
         setEditing({ ...editing, error: result.error });
-        return;
+        editInputRef.current?.focus();
+        return false;
       }
       updatedDomains = replaceAt(updatedDomains, editing.index, result.domain);
     }
@@ -172,7 +179,8 @@ export function AllowedDomainsSetting(props: {
       const result = parseNewDomains(newDomain, updatedDomains);
       if ("error" in result) {
         setNewDomainError(result.error);
-        return;
+        newDomainInputRef.current?.focus();
+        return false;
       }
       updatedDomains = [...result.domains, ...updatedDomains];
     }
@@ -184,8 +192,10 @@ export function AllowedDomainsSetting(props: {
       setEditing(undefined);
     }
 
-    props.handleSubmit();
+    return true;
   }
+
+  useImperativeHandle(props.ref, () => ({ applyPendingInput }));
 
   return (
     <SettingsCard
@@ -204,7 +214,7 @@ export function AllowedDomainsSetting(props: {
       saveButton={{
         disabled: false,
         isPending: props.isUpdatingProject,
-        onClick: handleSave,
+        onClick: props.handleSubmit,
       }}
     >
       <div className="flex flex-col gap-6">
@@ -286,6 +296,7 @@ export function AllowedDomainsSetting(props: {
                               onCancel={() => setEditing(undefined)}
                               onChange={(value) => setEditing({ index, value })}
                               onSubmit={handleEditDone}
+                              ref={editInputRef}
                               value={editing.value}
                             />
                           </TableCell>
