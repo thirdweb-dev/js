@@ -15,7 +15,7 @@ import {
   WrenchIcon,
 } from "lucide-react";
 import Link from "next/link";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import {
   type FieldArrayWithId,
   type UseFormReturn,
@@ -45,7 +45,7 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "@/components/ui/dialog";
-import { Form } from "@/components/ui/form";
+import { Form, FormField } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Spinner } from "@/components/ui/Spinner";
@@ -78,6 +78,10 @@ import { RE_BUNDLE_ID } from "@/utils/regex";
 import { resolveSchemeWithErrorHandler } from "@/utils/resolveSchemeWithErrorHandler";
 import { joinWithComma, toArrFromList } from "@/utils/string";
 import { validStrList } from "@/utils/validations";
+import {
+  AllowedDomainsSetting,
+  type AllowedDomainsSettingRef,
+} from "./AllowedDomainsSetting";
 
 // TODO: instead of single submit handler, move the submit to each section
 
@@ -257,7 +261,9 @@ export function ProjectGeneralSettingsPageUI(props: {
     resolver: zodResolver(projectSettingsFormSchema),
   });
 
-  const handleSubmit = form.handleSubmit((values) => {
+  const allowedDomainsRef = useRef<AllowedDomainsSettingRef>(null);
+
+  const submitForm = form.handleSubmit((values) => {
     const services: ProjectService[] = [];
 
     for (const serviceMeta of values.servicesMeta) {
@@ -324,6 +330,13 @@ export function ProjectGeneralSettingsPageUI(props: {
     });
   });
 
+  // every section saves the whole form
+  function handleSubmit() {
+    if (allowedDomainsRef.current?.applyPendingInput() !== false) {
+      submitForm();
+    }
+  }
+
   return (
     <Form {...form}>
       <form
@@ -350,10 +363,20 @@ export function ProjectGeneralSettingsPageUI(props: {
             vaultConfigUrl={paths.vaultConfig}
           />
           <ProjectIdCard project={project} />
-          <AllowedDomainsSetting
-            form={form}
-            handleSubmit={handleSubmit}
-            isUpdatingProject={updateProject.isPending}
+          <FormField
+            control={form.control}
+            name="domains"
+            render={({ field, fieldState }) => (
+              <AllowedDomainsSetting
+                errorText={fieldState.error?.message}
+                handleSubmit={handleSubmit}
+                isUpdatingProject={updateProject.isPending}
+                onChange={field.onChange}
+                ref={allowedDomainsRef}
+                savedDomains={project.domains}
+                value={field.value}
+              />
+            )}
           />
           <AllowedBundleIDsSetting
             form={form}
@@ -500,115 +523,6 @@ function ProjectImageSetting(props: {
           setValue={setProjectAvatar}
           value={projectAvatar || projectAvatarUrl}
         />
-      </div>
-    </SettingsCard>
-  );
-}
-
-function AllowedDomainsSetting(props: {
-  form: UpdateAPIForm;
-  isUpdatingProject: boolean;
-  handleSubmit: () => void;
-}) {
-  const { form, handleSubmit } = props;
-
-  const helperText = (
-    <ul className="flex list-disc flex-col gap-1.5 py-1 pl-3 text-muted-foreground text-sm [&>li]:pl-1">
-      <li>
-        Authorize all domains with{" "}
-        <span className="inline-block rounded bg-muted px-2 font-mono text-xs">
-          *
-        </span>
-        {". "}
-        <span>
-          Example:{" "}
-          <span className="inline-block rounded bg-muted px-2 font-mono text-xs">
-            *.thirdweb.com
-          </span>{" "}
-          accepts all
-          <span className="inline-block rounded bg-muted px-2 font-mono text-xs">
-            .thirdweb.com
-          </span>{" "}
-          sites
-        </span>
-      </li>
-      <li>
-        Authorize localhost URLs with{" "}
-        <span className="inline-block rounded bg-muted px-2 font-mono text-xs">
-          {"localhost:<port>"}
-        </span>
-      </li>
-      <li>Enter domains separated by commas or new lines</li>
-    </ul>
-  );
-
-  return (
-    <SettingsCard
-      bottomText={
-        <>
-          This is only applicable for web applications. Changes to domain
-          restrictions may take up to 5 minutes to take effect
-        </>
-      }
-      errorText={form.getFieldState("domains", form.formState).error?.message}
-      header={{
-        description:
-          "Only allow Client ID to be used on specific domains to prevent unauthorized use",
-        title: "Domain Restrictions",
-      }}
-      noPermissionText={undefined}
-      saveButton={{
-        disabled: false,
-        isPending: props.isUpdatingProject,
-        onClick: handleSubmit,
-      }}
-    >
-      <div className="flex flex-col gap-6">
-        <div className="relative">
-          <Label className="mb-2 inline-block" htmlFor="domains">
-            Allowed Domains
-          </Label>
-
-          <CheckboxWithLabel className="absolute top-0 right-0">
-            <Checkbox
-              checked={form.watch("domains") === "*"}
-              onCheckedChange={(v) => {
-                form.setValue("domains", v ? "*" : "", {
-                  shouldDirty: true,
-                });
-              }}
-            />
-            All Domains
-          </CheckboxWithLabel>
-
-          <Textarea
-            placeholder="thirdweb.com, rpc.example.com, localhost:3000"
-            {...form.register("domains")}
-          />
-        </div>
-
-        {helperText}
-
-        {!form.watch("domains") && (
-          <Alert variant="warning">
-            <AlertTitle className="text-sm">No Domains Configured</AlertTitle>
-            <AlertDescription>
-              This will deny requests from all origins, rendering the key
-              unusable in frontend applications. <br /> Proceed only if you
-              intend to use this key in server or native apps environments
-            </AlertDescription>
-          </Alert>
-        )}
-
-        {form.watch("domains") === "*" && (
-          <Alert variant="warning">
-            <AlertTitle className="text-sm">Unrestricted Web Access</AlertTitle>
-            <AlertDescription>
-              Requests from all origins will be authorized. Your key can be
-              misused by other websites
-            </AlertDescription>
-          </Alert>
-        )}
       </div>
     </SettingsCard>
   );
