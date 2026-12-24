@@ -1,5 +1,7 @@
 # @thirdweb-dev/wagmi-adapter
 
+## 0.2.223
+
 ## 0.2.222
 
 ## 0.2.221
