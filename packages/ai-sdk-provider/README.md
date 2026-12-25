@@ -74,7 +74,8 @@ Use the `useChat` hook with thirdweb message types:
 "use client";
 
 import { useState } from "react";
-import { useChat, DefaultChatTransport } from "@ai-sdk/react";
+import { useChat } from "@ai-sdk/react";
+import { DefaultChatTransport } from "ai";
 import type { ThirdwebAiMessage } from "@thirdweb-dev/ai-sdk-provider";
 
 export function Chat() {
