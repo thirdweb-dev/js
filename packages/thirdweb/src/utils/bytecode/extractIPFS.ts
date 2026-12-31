@@ -25,8 +25,11 @@ export function extractIPFSUri(bytecode: string): string | undefined {
     // @ts-expect-error - TS doesn't like this, but it's fine
     numericBytecode[numericBytecode.length - 1];
   const cborStart = numericBytecode.length - 2 - cborLength;
-  // if the cborStart is invalid, return undefined
-  if (cborStart < 0 || cborStart > numericBytecode.length) {
+  // if the cborStart is invalid, return undefined. This also guards against
+  // bytecode shorter than the 2-byte length suffix (which makes cborLength NaN)
+  // and against an empty CBOR region (cborLength === 0), both of which would
+  // otherwise reach `decode` and throw instead of returning undefined.
+  if (!(cborStart >= 0 && cborStart < numericBytecode.length - 2)) {
     return undefined;
   }
   const bytecodeBuffer = numericBytecode.slice(cborStart, -2);
